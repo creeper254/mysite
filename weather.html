@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ngong Weather</title>
+<link rel="icon" href="logo.webp">
+<link rel="stylesheet" href="style.css">
+</head>
+<body><section><div class="card">
+<h1>🌦️ Ngong Weather</h1>
+<p id="weather">Loading...</p>
+<p><a class="btn" href="index.html">Home</a></p>
+</div></section><script>
+fetch('https://api.open-meteo.com/v1/forecast?latitude=-1.36&longitude=36.65&current=temperature_2m,relative_humidity_2m,wind_speed_10m')
+.then(r => r.json())
+.then(d => {
+  document.getElementById('weather').innerHTML =
+  '🌡️ ' + d.current.temperature_2m + '°C<br>' +
+  '💧 Humidity: ' + d.current.relative_humidity_2m + '%<br>' +
+  '💨 Wind: ' + d.current.wind_speed_10m + ' km/h';
+});
+</script>
+</body>
+</html>
