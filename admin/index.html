@@ -1,0 +1,12 @@
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{background:#0d1117;color:white;font-family:sans-serif;text-align:center;padding:60px 20px}input,button{padding:12px;margin:6px;width:80%;max-width:300px;border-radius:8px;border:0}button{background:#238636;color:white}</style>
+<h1>Admin Login</h1>
+<input id="u" placeholder="Username"><br>
+<input id="p" type="password" placeholder="Password"><br>
+<button onclick="login()">Login</button>
+<script>
+function login(){
+if(u.value=='Creeper' && p.value=='creeper123'){sessionStorage.admin='yes';location.href='dashboard.html';}
+else alert('Wrong username or password');
+}
+</script>
