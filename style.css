@@ -6,7 +6,7 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:18px 2
 nav div a{color:#ddd;text-decoration:none;margin-left:14px;font-size:14px}
 .admin-btn{background:#ff40d9;color:#000!important;padding:8px 14px;border-radius:20px;font-weight:bold}
 .hero{text-align:center;padding:70px 20px;background:linear-gradient(135deg,#4a148c,#ad1457)}
-.avatar{width:110px;height:110px;margin:0 auto 20px;border-radius:50%;background:#ff40d9;color:#000;font-size:52px;font-weight:bold;display:flex;align-items:center;justify-content:center;animation:float 2s infinite alternate}
+.avatar{object-fit:cover;width:110px;height:110px;margin:0 auto 20px;border-radius:50%;background:#ff40d9;color:#000;font-size:52px;font-weight:bold;display:flex;align-items:center;justify-content:center;animation:float 2s infinite alternate}
 @keyframes float{from{transform:translateY(0)}to{transform:translateY(-12px)}}
 .hero h1{font-size:34px;margin-bottom:14px}
 .hero p{color:#bbb;max-width:520px;margin:0 auto 26px;line-height:1.6}
