@@ -37,6 +37,10 @@ function waLink(d){
   const msg = 'Habari ' + d.name + ', unadaiwa KSh ' + d.amount + ' ya ' + (d.item||'bidhaa') + ' (' + (d.date||'') + '). Tafadhali lipa ukipata nafasi. Asante!';
   return 'https://wa.me/' + p + '?text=' + encodeURIComponent(msg);
 }
+function smsLink(d){
+  const msg='Habari '+d.name+', unadaiwa KSh '+d.amount+' ya '+(d.item||'bidhaa')+' ('+(d.date||'')+'). Tafadhali lipa ukipata nafasi. Asante!';
+  return 'sms:'+(d.phone||'')+'?body='+encodeURIComponent(msg);
+}
 function render(){
   const list = document.getElementById('list');
   list.innerHTML = '';
@@ -45,7 +49,7 @@ function render(){
     if(!d.paid) total += d.amount;
     const li = document.createElement('li');
     let html = '<span class="'+(d.paid?'paid':'')+'"><b>'+d.name+'</b> - KSh '+d.amount+'<br><span class="meta">'+(d.item||'')+' '+(d.date||'')+'</span></span><br>';
-    if(!d.paid && d.phone) html += '<a href="'+waLink(d)+'" target="_blank"><button class="small" style="background:#25d366">💬 Mkumbushe WhatsApp</button></a>';
+    if(!d.paid && d.phone) html += '<a href="'+waLink(d)+'" target="_blank"><button class="small" style="background:#25d366">💬 WhatsApp</button></a><a href="'+smsLink(d)+'"><button class="small" style="background:#3b82f6">✉️ SMS</button></a>';
     html += '<button class="small" onclick="togglePaid('+i+')">'+(d.paid?'Rudisha':'Amelipa')+'</button>';
     html += '<button class="small" style="background:#ef4444" onclick="delDebt('+i+')">Futa</button>';
     li.innerHTML = html;
