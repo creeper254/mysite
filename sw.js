@@ -1,4 +1,4 @@
-const CACHE = 'sirmee-v2';
+const CACHE = 'sirmee-v3';
 const FILES = ['index.html','style.css','weather.html','calculator.html','todo.html','hela.html','manifest.json','icon-192.png','icon-512.png','logo.webp'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)));
