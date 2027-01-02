@@ -8,10 +8,10 @@
 <style>
 input{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#fff;box-sizing:border-box}
 button{width:100%;padding:12px;border:0;border-radius:8px;background:#22c55e;color:#fff;font-weight:bold;margin-top:6px}
-li{background:#1e293b;padding:12px;border-radius:8px;margin:8px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;text-align:left}
+li{background:#1e293b;padding:12px;border-radius:8px;margin:8px 0;list-style:none;text-align:left}
 ul{padding:0}
 .paid{opacity:.5;text-decoration:line-through}
-.small{width:auto;padding:6px 10px;margin:0 0 0 6px}
+.small{width:auto;padding:6px 10px;margin:6px 6px 0 0}
 .meta{font-size:13px;opacity:.8}
 </style>
 </head>
@@ -20,6 +20,7 @@ ul{padding:0}
 <h1>📒 Hela Book</h1>
 <p>Duka Madeni - nani anadaiwa?</p>
 <input id="name" placeholder="Jina la mteja">
+<input id="phone" type="tel" placeholder="Namba ya simu mfano 0712345678">
 <input id="item" placeholder="Alichukua nini? mfano mkate, maziwa">
 <input id="amount" type="number" placeholder="Amount (KSh)">
 <button onclick="addDebt()">+ Ongeza Deni</button>
@@ -30,6 +31,12 @@ ul{padding:0}
 <script>
 let debts = JSON.parse(localStorage.getItem('helaDebts') || '[]');
 function save(){ localStorage.setItem('helaDebts', JSON.stringify(debts)); }
+function waLink(d){
+  let p = (d.phone||'').replace(/\D/g,'');
+  if(p.startsWith('0')) p = '254' + p.slice(1);
+  const msg = 'Habari ' + d.name + ', unadaiwa KSh ' + d.amount + ' ya ' + (d.item||'bidhaa') + ' (' + (d.date||'') + '). Tafadhali lipa ukipata nafasi. Asante!';
+  return 'https://wa.me/' + p + '?text=' + encodeURIComponent(msg);
+}
 function render(){
   const list = document.getElementById('list');
   list.innerHTML = '';
@@ -37,21 +44,25 @@ function render(){
   debts.forEach((d,i)=>{
     if(!d.paid) total += d.amount;
     const li = document.createElement('li');
-    li.innerHTML = '<span class="'+(d.paid?'paid':'')+'"><b>'+d.name+'</b> - KSh '+d.amount+'<br><span class="meta">'+(d.item||'')+' '+(d.date||'')+'</span></span>' +
-      '<span><button class="small" onclick="togglePaid('+i+')">'+(d.paid?'Rudisha':'Amelipa')+'</button>' +
-      '<button class="small" style="background:#ef4444" onclick="delDebt('+i+')">Futa</button></span>';
+    let html = '<span class="'+(d.paid?'paid':'')+'"><b>'+d.name+'</b> - KSh '+d.amount+'<br><span class="meta">'+(d.item||'')+' '+(d.date||'')+'</span></span><br>';
+    if(!d.paid && d.phone) html += '<a href="'+waLink(d)+'" target="_blank"><button class="small" style="background:#25d366">💬 Mkumbushe WhatsApp</button></a>';
+    html += '<button class="small" onclick="togglePaid('+i+')">'+(d.paid?'Rudisha':'Amelipa')+'</button>';
+    html += '<button class="small" style="background:#ef4444" onclick="delDebt('+i+')">Futa</button>';
+    li.innerHTML = html;
     list.appendChild(li);
   });
   document.getElementById('total').textContent = total;
 }
 function addDebt(){
   const name = document.getElementById('name').value.trim();
+  const phone = document.getElementById('phone').value.trim();
   const item = document.getElementById('item').value.trim();
   const amount = Number(document.getElementById('amount').value);
   if(!name || !amount){ alert('Weka jina na amount'); return; }
   const date = new Date().toLocaleDateString('en-GB');
-  debts.push({name:name, item:item, amount:amount, paid:false, date:date});
+  debts.push({name:name, phone:phone, item:item, amount:amount, paid:false, date:date});
   document.getElementById('name').value='';
+  document.getElementById('phone').value='';
   document.getElementById('item').value='';
   document.getElementById('amount').value='';
   save(); render();
