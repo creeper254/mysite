@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hela Book - Duka Madeni</title>
+<link rel="stylesheet" href="style.css">
+<style>
+input{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#fff;box-sizing:border-box}
+button{width:100%;padding:12px;border:0;border-radius:8px;background:#22c55e;color:#fff;font-weight:bold;margin-top:6px}
+li{background:#1e293b;padding:12px;border-radius:8px;margin:8px 0;list-style:none;display:flex;justify-content:space-between;align-items:center}
+ul{padding:0}
+.paid{opacity:.5;text-decoration:line-through}
+.small{width:auto;padding:6px 10px;margin:0 0 0 6px}
+</style>
+</head>
+<body>
+<section><div class="card">
+<h1>📒 Hela Book</h1>
+<p>Duka Madeni - nani anadaiwa?</p>
+<input id="name" placeholder="Jina la mteja">
+<input id="amount" type="number" placeholder="Amount (KSh)">
+<button onclick="addDebt()">+ Ongeza Deni</button>
+<h3>Jumla haijalipwa: KSh <span id="total">0</span></h3>
+<ul id="list"></ul>
+<p><a href="index.html" class="btn">Home</a></p>
+</div></section>
+<script>
+let debts = JSON.parse(localStorage.getItem('helaDebts') || '[]');
+function save(){ localStorage.setItem('helaDebts', JSON.stringify(debts)); }
+function render(){
+  const list = document.getElementById('list');
+  list.innerHTML = '';
+  let total = 0;
+  debts.forEach((d,i)=>{
+    if(!d.paid) total += d.amount;
+    const li = document.createElement('li');
+    li.innerHTML = '<span class="'+(d.paid?'paid':'')+'"><b>'+d.name+'</b><br>KSh '+d.amount+'</span>' +
+      '<span><button class="small" onclick="togglePaid('+i+')">'+(d.paid?'Rudisha':'Amelipa')+'</button>' +
+      '<button class="small" style="background:#ef4444" onclick="delDebt('+i+')">Futa</button></span>';
+    list.appendChild(li);
+  });
+  document.getElementById('total').textContent = total;
+}
+function addDebt(){
+  const name = document.getElementById('name').value.trim();
+  const amount = Number(document.getElementById('amount').value);
+  if(!name || !amount){ alert('Weka jina na amount'); return; }
+  debts.push({name:name, amount:amount, paid:false});
+  document.getElementById('name').value='';
+  document.getElementById('amount').value='';
+  save(); render();
+}
+function togglePaid(i){ debts[i].paid = !debts[i].paid; save(); render(); }
+function delDebt(i){ debts.splice(i,1); save(); render(); }
+render();
+</script>
+</body>
+</html>
